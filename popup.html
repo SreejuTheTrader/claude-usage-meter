@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="wrap" id="root">
+    <header class="head">
+      <span class="eyebrow">claude · usage</span>
+      <span class="freshness" id="freshness" title="Time since last reading"></span>
+    </header>
+
+    <section class="cluster" id="cluster">
+      <figure class="gauge" data-bucket="session">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="52"></circle>
+          <circle class="dial" id="dial-session" cx="60" cy="60" r="52"
+                  transform="rotate(-90 60 60)"></circle>
+        </svg>
+        <figcaption>
+          <span class="pct" id="pct-session">—</span>
+          <span class="label">5-hour session</span>
+          <span class="reset" id="reset-session">resets in —</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gauge" data-bucket="weekly">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="52"></circle>
+          <circle class="dial" id="dial-weekly" cx="60" cy="60" r="52"
+                  transform="rotate(-90 60 60)"></circle>
+        </svg>
+        <figcaption>
+          <span class="pct" id="pct-weekly">—</span>
+          <span class="label">7-day weekly</span>
+          <span class="reset" id="reset-weekly">resets in —</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <p class="remaining" id="remaining" hidden></p>
+
+    <section class="empty" id="empty" hidden>
+      <p>No reading yet.</p>
+      <p class="hint">Open <strong>claude.ai</strong> and send a message — your usage shows up here within a few seconds.</p>
+    </section>
+
+    <footer class="foot">
+      <button class="link" id="open">Open Claude</button>
+      <button class="link" id="raw-toggle" hidden>Raw data</button>
+    </footer>
+
+    <pre class="raw" id="raw" hidden></pre>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
